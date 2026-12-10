@@ -96,7 +96,7 @@ function DesktopPreview({ url, title }: { url: string; title: string }) {
       </div>
       <ScaledIframe
         src={url}
-        title={`${title} — desktop preview`}
+        title={`${title}, desktop preview`}
         designWidth={1280}
         designHeight={800}
       />
@@ -116,7 +116,7 @@ function MobilePreview({ url, title }: { url: string; title: string }) {
         <div className="relative rounded-[1.8rem] overflow-hidden bg-white">
           <ScaledIframe
             src={url}
-            title={`${title} — responsive preview`}
+            title={`${title}, responsive preview`}
             designWidth={375}
             designHeight={812}
           />

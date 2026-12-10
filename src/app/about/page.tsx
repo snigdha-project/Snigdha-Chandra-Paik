@@ -14,7 +14,7 @@ import {
 
 const TITLE = "About Snigdha Chandra Paik | Frontend Dev & SEO";
 const DESCRIPTION =
-  "Meet Snigdha Chandra Paik — a frontend developer and SEO specialist from West Bengal building animated, fast and search-ready web experiences.";
+  "Meet Snigdha Chandra Paik, a frontend developer and SEO specialist from West Bengal building animated, fast and search-ready web experiences.";
 const CANONICAL = `${SITE_URL}/about`;
 
 export const metadata: Metadata = {
@@ -61,11 +61,11 @@ const aboutFaq = [
   },
   {
     q: "What does Snigdha Chandra Paik specialise in?",
-    a: "He specialises in frontend development and technical SEO — Next.js, Three.js, Framer Motion animations, React Native web apps, Python and N8N automation, plus Webflow and Shopify when needed.",
+    a: "He specialises in frontend development and technical SEO: Next.js, Three.js, Framer Motion animations, React Native web apps, Python and N8N automation, plus Webflow and Shopify when needed.",
   },
   {
     q: "Where is Snigdha Chandra Paik based?",
-    a: "His studio is in South 24 Parganas, West Bengal, India (PIN 743395). He works with clients globally — including the US, UK and India.",
+    a: "His studio is in South 24 Parganas, West Bengal, India (PIN 743395). He works with clients globally, including the US, UK and India.",
   },
 ];
 

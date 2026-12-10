@@ -72,7 +72,7 @@ function InteractiveButton({ isLoading }: { isLoading: boolean }) {
 }
 
 const benefits = [
-  "SEO-ready — engineered to rank on Google",
+  "SEO-ready, engineered to rank on Google",
   "Lightning-fast, animated & mobile-first",
   "Designed to turn visitors into customers",
 ];
@@ -189,7 +189,7 @@ export default function ContactPage() {
             className="mt-6 max-w-md text-sm md:text-base font-medium leading-relaxed text-white/50"
           >
             I design and build fast, SEO-optimised websites that turn visitors
-            into customers — engineered for rankings, speed and conversions.
+            into customers, engineered for rankings, speed and conversions.
           </motion.p>
 
           <motion.ul
@@ -366,7 +366,7 @@ export default function ContactPage() {
                   <label className="text-[10px] uppercase tracking-[0.4em] font-black text-[#141B1A]/40 group-focus-within:text-[#C56E3D] transition-colors">
                     Website{" "}
                     <span className="text-[#141B1A]/25 normal-case tracking-normal">
-                      — optional
+                      (optional)
                     </span>
                   </label>
                   <input
@@ -384,7 +384,7 @@ export default function ContactPage() {
                     <label className="text-[10px] uppercase tracking-[0.4em] font-black text-[#141B1A]/40 group-focus-within:text-[#C56E3D] transition-colors">
                       Preferred Date{" "}
                       <span className="text-[#141B1A]/25 normal-case tracking-normal">
-                        — optional
+                        (optional)
                       </span>
                     </label>
                     <input
@@ -460,7 +460,7 @@ export default function ContactPage() {
 
                 <p className="flex items-center justify-center gap-2 text-[10px] font-medium text-[#141B1A]/40">
                   <ShieldCheck size={13} className="text-[#C56E3D]" />
-                  Your details stay private — no spam, ever.
+                  Your details stay private. No spam, ever.
                 </p>
               </form>
             </motion.div>
@@ -488,7 +488,7 @@ export default function ContactPage() {
               </h2>
 
               <p className="text-sm text-[#141B1A]/60 font-medium leading-relaxed mb-10">
-                Thanks for reaching out. Your message has landed in my inbox —
+                Thanks for reaching out. Your message has landed in my inbox.
                 I&apos;ll get back to you within 24 hours with the next steps.
               </p>
 

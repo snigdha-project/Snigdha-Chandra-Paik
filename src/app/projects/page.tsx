@@ -11,7 +11,7 @@ import ProjectsContent from "./ProjectsContent";
 
 const TITLE = "Frontend Projects | Snigdha Chandra Paik";
 const DESCRIPTION =
-  "Explore Next.js, Three.js, React Native and SEO projects by Snigdha Chandra Paik — animated web apps, e-commerce stores and HVAC platforms.";
+  "Explore Next.js, Three.js, React Native and SEO projects by Snigdha Chandra Paik: animated web apps, e-commerce stores and HVAC platforms.";
 const CANONICAL = `${SITE_URL}/projects`;
 
 export const metadata: Metadata = {

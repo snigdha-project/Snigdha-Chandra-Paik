@@ -61,7 +61,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
                 <div className="block md:hidden w-full aspect-[16/10] relative overflow-hidden rounded-[2rem] shadow-sm mb-2">
                   <Image
                     src={project.image}
-                    alt={`${project.title} — ${project.category} built by Snigdha Chandra Paik`}
+                    alt={`${project.title}, ${project.category} built by Snigdha Chandra Paik`}
                     fill
                     sizes="(max-width: 768px) 100vw, 0px"
                     className="object-cover"
@@ -151,7 +151,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
           >
             <Image
               src={displayProjects[hoveredIndex].image}
-              alt={`${displayProjects[hoveredIndex].title} — ${displayProjects[hoveredIndex].category} built by Snigdha Chandra Paik`}
+              alt={`${displayProjects[hoveredIndex].title}, ${displayProjects[hoveredIndex].category} built by Snigdha Chandra Paik`}
               fill
               sizes="450px"
               className="object-cover"

@@ -53,7 +53,7 @@ const contactFaq = [
   },
   {
     q: "Does Snigdha Chandra Paik work with international clients?",
-    a: "Yes. He has shipped enterprise sites for clients across the US, UK and India — including Daikin TMI, The House of Abigail and AMJ Mechanical.",
+    a: "Yes. He has shipped enterprise sites for clients across the US, UK and India, including Daikin TMI, The House of Abigail and AMJ Mechanical.",
   },
   {
     q: "What is the typical response time?",

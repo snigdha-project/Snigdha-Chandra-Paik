@@ -61,7 +61,7 @@ const faqs = [
   },
   {
     q: "How long does a typical website project take?",
-    a: "A brochure or portfolio site usually launches in 2–3 weeks; ecommerce stores and custom web apps take longer depending on scope. You'll get a realistic timeline in the proposal.",
+    a: "A brochure or portfolio site usually launches in 2 to 3 weeks; ecommerce stores and custom web apps take longer depending on scope. You'll get a realistic timeline in the proposal.",
   },
   {
     q: "I just need an SEO expert in Kolkata, not a new website. Do you help with that?",

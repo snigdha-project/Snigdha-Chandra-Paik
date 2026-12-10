@@ -137,7 +137,7 @@ export default function NotFoundContent() {
           className="max-w-xl font-sans text-base font-medium leading-relaxed text-[#141B1A]/70 md:text-lg"
         >
           The page you reached isn&apos;t part of this garden. Maybe it
-          wilted, maybe it was never planted — either way, let&apos;s get you
+          wilted, maybe it was never planted. Either way, let&apos;s get you
           back to fertile ground.
         </motion.p>
 

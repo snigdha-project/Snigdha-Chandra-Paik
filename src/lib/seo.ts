@@ -85,9 +85,9 @@ export const professionalServiceSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": BUSINESS_ID,
-  name: "Snigdha Chandra Paik — Frontend Developer & SEO Studio",
+  name: "Snigdha Chandra Paik, Frontend Developer & SEO Studio",
   description:
-    "Frontend development and technical SEO studio led by Snigdha Chandra Paik — animated Next.js and Three.js websites, React Native apps, Python/N8N automation, and search optimisation for clients in India, the US, the UK and worldwide.",
+    "Frontend development and technical SEO studio led by Snigdha Chandra Paik: animated Next.js and Three.js websites, React Native apps, Python/N8N automation, and search optimisation for clients in India, the US, the UK and worldwide.",
   image: `${SITE_URL}/images/myImage.jpg`,
   url: SITE_URL,
   telephone: "+91-8391879168",
@@ -152,7 +152,7 @@ export const aboutPageSchema = {
   primaryImageOfPage: {
     "@type": "ImageObject",
     url: `${SITE_URL}/images/MyAboutImage.jpg`,
-    caption: "Snigdha Chandra Paik — Frontend Developer & SEO Specialist",
+    caption: "Snigdha Chandra Paik, Frontend Developer & SEO Specialist",
   },
   mainEntity: { "@id": PERSON_ID },
 };

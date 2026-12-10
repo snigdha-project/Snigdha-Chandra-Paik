@@ -46,7 +46,7 @@ function CaseStudyCard({ project }: { project: Project }) {
       >
         <Image
           src={project.image}
-          alt={`${project.title} — ${project.category} case study by Snigdha Chandra Paik`}
+          alt={`${project.title}, ${project.category} case study by Snigdha Chandra Paik`}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 700px"
           className="object-cover transition-transform duration-[1200ms] group-hover:scale-105"
@@ -149,7 +149,7 @@ function ProjectCard({ project }: { project: Project }) {
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141414]">
         <Image
           src={project.image}
-          alt={`${project.title} — ${project.category} built by Snigdha Chandra Paik`}
+          alt={`${project.title}, ${project.category} built by Snigdha Chandra Paik`}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
           className="object-cover transition-transform duration-[1200ms] group-hover:scale-105"
@@ -278,7 +278,7 @@ export default function ProjectsPage({
               </h2>
             </div>
             <p className="text-white/45 text-sm md:text-base max-w-md leading-relaxed font-medium">
-              Long-form breakdowns of selected projects — the brief, the
+              Long-form breakdowns of selected projects: the brief, the
               constraints, and how the build came together.
             </p>
           </div>

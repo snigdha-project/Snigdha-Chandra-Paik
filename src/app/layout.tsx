@@ -44,7 +44,7 @@ const signature = Monsieur_La_Doulaise({
 
 const HOME_TITLE = "Snigdha Chandra Paik | Frontend & SEO Developer";
 const HOME_DESCRIPTION =
-  "Snigdha Chandra Paik — Frontend Developer & SEO specialist crafting animated Next.js, Three.js & React Native web apps from India.";
+  "Snigdha Chandra Paik, Frontend Developer & SEO specialist crafting animated Next.js, Three.js & React Native web apps from India.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://snigdhachandrapaik.vercel.app"),
@@ -83,13 +83,13 @@ export const metadata: Metadata = {
         url: "/OG/homeOG.png",
         width: 1200,
         height: 630,
-        alt: "Snigdha Chandra Paik — Frontend Developer & SEO Specialist",
+        alt: "Snigdha Chandra Paik, Frontend Developer & SEO Specialist",
       },
       {
         url: "/images/myImage.jpg",
         width: 1200,
         height: 1200,
-        alt: "Snigdha Chandra Paik — Frontend Developer & SEO Specialist",
+        alt: "Snigdha Chandra Paik, Frontend Developer & SEO Specialist",
       },
     ],
   },

@@ -414,7 +414,7 @@ export function formatValue(
   o: { decimals: number; prefix?: string; suffix?: string },
   locale = "en-IN",
 ): string {
-  if (!Number.isFinite(v)) return "—";
+  if (!Number.isFinite(v)) return "-";
   const body = new Intl.NumberFormat(locale, {
     minimumFractionDigits: o.decimals,
     maximumFractionDigits: o.decimals,

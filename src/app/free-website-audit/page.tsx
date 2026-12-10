@@ -5,7 +5,7 @@ import FreeAuditContent from "./FreeAuditContent";
 
 const TITLE = "Free Website & SEO Audit | Snigdha Chandra Paik";
 const DESCRIPTION =
-  "Get a free, no-obligation website & SEO audit. Find out why your site isn't ranking or converting — and get a prioritised action plan to fix it, delivered within 48 hours.";
+  "Get a free, no-obligation website & SEO audit. Find out why your site isn't ranking or converting, and get a prioritised action plan to fix it, delivered within 48 hours.";
 const CANONICAL = `${SITE_URL}/free-website-audit`;
 
 export const metadata: Metadata = {
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 const auditFaq = [
   {
     q: "Is the website audit really free?",
-    a: "Yes — it's 100% free with no obligation. It's how I demonstrate the value I can add before you commit to anything.",
+    a: "Yes, it's 100% free with no obligation. It's how I demonstrate the value I can add before you commit to anything.",
   },
   {
     q: "How long does the free audit take?",
@@ -54,7 +54,7 @@ const auditFaq = [
   },
   {
     q: "What does the free audit include?",
-    a: "A prioritised, easy-to-read report covering SEO and keyword visibility, Core Web Vitals and speed, mobile experience, conversion and UX gaps, technical health, and a competitor comparison — plus the specific fixes to tackle first.",
+    a: "A prioritised, easy-to-read report covering SEO and keyword visibility, Core Web Vitals and speed, mobile experience, conversion and UX gaps, technical health, and a competitor comparison, plus the specific fixes to tackle first.",
   },
   {
     q: "Is there a catch or a sales pitch?",

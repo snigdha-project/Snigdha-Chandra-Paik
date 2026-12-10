@@ -222,8 +222,8 @@ export default function BlogPage({ initialPosts }: { initialPosts: any[] }) {
                 : search.kind === "exact"
                   ? `${search.posts.length} ${search.posts.length === 1 ? "result" : "results"} for “${query.trim()}”`
                   : search.kind === "similar"
-                    ? `No exact match for “${query.trim()}” — did you mean one of these?`
-                    : `Nothing matched “${query.trim()}” — here are some recent blogs`}
+                    ? `No exact match for “${query.trim()}”. Did you mean one of these?`
+                    : `Nothing matched “${query.trim()}”. Here are some recent blogs`}
             </p>
           )}
         </div>

@@ -31,7 +31,7 @@ const auditChecks = [
   {
     icon: Gauge,
     title: "Speed & Core Web Vitals",
-    desc: "Load time, LCP and CLS — the performance issues quietly costing you rankings and sales.",
+    desc: "Load time, LCP and CLS: the performance issues quietly costing you rankings and sales.",
   },
   {
     icon: Smartphone,
@@ -41,7 +41,7 @@ const auditChecks = [
   {
     icon: Target,
     title: "Conversion & UX",
-    desc: "Why visitors leave without enquiring — and the quick wins that turn them into leads.",
+    desc: "Why visitors leave without enquiring, and the quick wins that turn them into leads.",
   },
   {
     icon: Code2,
@@ -51,7 +51,7 @@ const auditChecks = [
   {
     icon: BarChart3,
     title: "Competitor Gap",
-    desc: "What your top-ranking competitors do that you don't — and how to close the gap.",
+    desc: "What your top-ranking competitors do that you don't, and how to close the gap.",
   },
 ];
 
@@ -64,12 +64,12 @@ const steps = [
   {
     n: "02",
     title: "I audit it by hand",
-    desc: "A real human review of your SEO, speed and conversion — not a generic auto-generated report.",
+    desc: "A real human review of your SEO, speed and conversion, not a generic auto-generated report.",
   },
   {
     n: "03",
     title: "Get your action plan",
-    desc: "A clear, prioritised report of exactly what to fix first — delivered within 48 hours.",
+    desc: "A clear, prioritised report of exactly what to fix first, delivered within 48 hours.",
   },
 ];
 
@@ -246,7 +246,7 @@ export default function FreeAuditContent({ faqs }: { faqs: Faq[] }) {
             className="mx-auto mt-6 max-w-2xl text-base md:text-lg font-medium leading-relaxed text-white/60"
           >
             Get a free, hand-reviewed audit of your site&apos;s SEO, speed and
-            conversion — with a prioritised action plan to fix exactly
+            conversion, with a prioritised action plan to fix exactly
             what&apos;s holding you back. Delivered within 48 hours.
           </motion.p>
 
@@ -311,7 +311,7 @@ export default function FreeAuditContent({ faqs }: { faqs: Faq[] }) {
               Your audit covers 6 growth areas
             </h2>
             <p className="mt-4 text-sm md:text-base font-medium leading-relaxed text-[#141B1A]/55">
-              Not a generic score from an automated tool — a hand-reviewed
+              Not a generic score from an automated tool, but a hand-reviewed
               breakdown of what&apos;s working, what&apos;s broken, and what to
               fix first to win more customers.
             </p>
@@ -351,8 +351,8 @@ export default function FreeAuditContent({ faqs }: { faqs: Faq[] }) {
               </h2>
               <p className="mt-4 max-w-md text-sm md:text-base font-medium leading-relaxed text-white/55">
                 Your audit benchmarks your site against the competitors already
-                ranking above you — across the metrics that actually win
-                customers — then shows you exactly how to close the gap.
+                ranking above you, across the metrics that actually win
+                customers, then shows you exactly how to close the gap.
               </p>
             </Reveal>
 
@@ -368,7 +368,7 @@ export default function FreeAuditContent({ faqs }: { faqs: Faq[] }) {
                 </span>
               </div>
               <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.15em] text-white/25">
-                Figures illustrative — your report uses your real data.
+                Figures illustrative. Your report uses your real data.
               </p>
             </Reveal>
           </div>
@@ -451,7 +451,7 @@ export default function FreeAuditContent({ faqs }: { faqs: Faq[] }) {
             Ready to see what&apos;s holding your site back?
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-base font-medium leading-relaxed text-white/60">
-            Send me your website and I&apos;ll review it by hand — your free,
+            Send me your website and I&apos;ll review it by hand. Your free,
             prioritised action plan lands in your inbox within 48 hours.
           </p>
           <Link

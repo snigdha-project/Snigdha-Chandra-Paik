@@ -134,7 +134,7 @@ export default function CaseStudyView({
           url={project.link}
           title={project.title}
           fallbackImage={project.image}
-          fallbackAlt={`${project.title} — ${project.category} case study cover`}
+          fallbackAlt={`${project.title}, ${project.category} case study cover`}
         />
 
         {/* Body — two-column */}
