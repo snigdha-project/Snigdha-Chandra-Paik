@@ -4,6 +4,10 @@ import { getAllPostsForSeo } from "@/lib/blogService";
 import { getProjectSlugsWithCaseStudy } from "@/lib/projectService";
 import { getToolSlugs } from "@/lib/toolService";
 
+// Without this the sitemap stays as it was built, so posts published in
+// WordPress afterwards never appear until the next deployment.
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
