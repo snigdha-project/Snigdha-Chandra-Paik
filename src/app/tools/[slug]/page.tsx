@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import ToolRunner from "@/components/tools/ToolRunner";
 import ToolIcon from "@/components/tools/ToolIcon";
+import { ClosingBanner, HeroActions, HeroShots, MobileBar, SideRail } from "@/components/tools/ToolPromo";
+import { addJumpIds, getToolPromo } from "@/lib/toolPromo";
 import { SITE_URL, breadcrumbSchema, faqSchema, toolSchema } from "@/lib/seo";
 import { getToolBySlug, getTools } from "@/lib/toolService";
 
@@ -49,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const ARTICLE_STYLES = [
-  "max-w-3xl",
+  "[&_h2]:scroll-mt-32",
   "[&_h2]:font-[family-name:var(--font-fraunces)] [&_h2]:text-3xl md:[&_h2]:text-4xl [&_h2]:font-black [&_h2]:tracking-tighter [&_h2]:text-white [&_h2]:mt-12 [&_h2]:mb-5 first:[&_h2]:mt-0",
   "[&_h3]:text-xl [&_h3]:font-black [&_h3]:text-white [&_h3]:mt-8 [&_h3]:mb-3",
   "[&_p]:text-white/65 [&_p]:text-lg [&_p]:leading-relaxed [&_p]:mb-5",
@@ -65,6 +67,10 @@ export default async function ToolPage({ params }: Props) {
 
   const related = allTools.filter((t) => t.slug !== tool.slug).slice(0, 3);
   const canonical = `${SITE_URL}/tools/${tool.slug}`;
+  // Download tools get extra calls to action and a side panel; others do not.
+  const promo = getToolPromo(tool.slug, tool.contentHtml);
+  const { html, links } = addJumpIds(tool.contentHtml, promo?.jumps ?? []);
+  const inColumn = promo ? "pb-20" : "px-6 md:px-16 lg:px-24 pb-20 max-w-[1400px] mx-auto";
 
   return (
     <>
@@ -80,73 +86,97 @@ export default async function ToolPage({ params }: Props) {
         ]}
       />
 
-      <main className="min-h-screen bg-[#050505] overflow-x-hidden selection:bg-[#C56E3D] selection:text-white">
-        <section className="pt-36 md:pt-40 pb-10 px-6 md:px-16 lg:px-24 max-w-[1400px] mx-auto">
-          <Link
-            href="/tools"
-            className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] font-black text-white/50 hover:text-[#C56E3D] transition-colors mb-10"
-          >
-            <ArrowLeft size={14} /> All tools
-          </Link>
-          <div className="flex items-center gap-4 mb-6">
-            <span className="grid place-items-center size-12 rounded-2xl bg-[#C56E3D]/15 text-[#C56E3D]">
-              <ToolIcon name={tool.icon} />
-            </span>
-            <span className="text-[10px] uppercase tracking-[0.5em] text-[#C56E3D] font-black">
-              {tool.category}
-            </span>
+      <main className={`min-h-screen bg-[#050505] overflow-x-clip selection:bg-[#C56E3D] selection:text-white ${promo ? "pb-20 lg:pb-0" : ""}`}>
+        <section
+          className={`pt-36 md:pt-40 pb-10 px-6 md:px-16 lg:px-24 max-w-[1400px] mx-auto ${
+            promo ? "lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:gap-12" : ""
+          }`}
+        >
+          <div>
+            <Link
+              href="/tools"
+              className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] font-black text-white/50 hover:text-[#C56E3D] transition-colors mb-10"
+            >
+              <ArrowLeft size={14} /> All tools
+            </Link>
+            <div className="flex items-center gap-4 mb-6">
+              <span className="grid place-items-center size-12 rounded-2xl bg-[#C56E3D]/15 text-[#C56E3D]">
+                <ToolIcon name={tool.icon} />
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.5em] text-[#C56E3D] font-black">
+                {tool.category}
+              </span>
+            </div>
+            <h1
+              className={`font-[family-name:var(--font-fraunces)] text-4xl md:text-6xl text-white font-black tracking-tighter leading-[0.95] max-w-5xl ${
+                promo ? "" : "lg:text-7xl"
+              }`}
+            >
+              {tool.title}
+            </h1>
+            {tool.description && (
+              <p className="mt-6 text-white/50 text-lg md:text-xl max-w-3xl leading-relaxed font-medium">
+                {tool.description}
+              </p>
+            )}
+            {promo && <HeroActions promo={promo} />}
           </div>
-          <h1 className="font-[family-name:var(--font-fraunces)] text-4xl md:text-6xl lg:text-7xl text-white font-black tracking-tighter leading-[0.95] max-w-5xl">
-            {tool.title}
-          </h1>
-          {tool.description && (
-            <p className="mt-6 text-white/50 text-lg md:text-xl max-w-3xl leading-relaxed font-medium">
-              {tool.description}
-            </p>
-          )}
+          {promo && <HeroShots promo={promo} />}
         </section>
 
-        <section className="px-6 md:px-16 lg:px-24 pb-20 max-w-[1400px] mx-auto">
+        <section id="demo" className="scroll-mt-28 px-6 md:px-16 lg:px-24 pb-20 max-w-[1400px] mx-auto">
           <ToolRunner runtime={tool.runtime} title={tool.title} />
         </section>
 
-        {tool.contentHtml.trim() && (
-          <section className="px-6 md:px-16 lg:px-24 pb-20 max-w-[1400px] mx-auto">
-            <article
-              className={ARTICLE_STYLES}
-              dangerouslySetInnerHTML={{ __html: tool.contentHtml }}
-            />
-          </section>
-        )}
+        <div
+          className={
+            promo
+              ? "px-6 md:px-16 lg:px-24 max-w-[1400px] mx-auto lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12"
+              : ""
+          }
+        >
+          <div className="min-w-0">
+            {tool.contentHtml.trim() && (
+              <section className={inColumn}>
+                <article
+                  className={`${ARTICLE_STYLES} ${promo ? "" : "max-w-3xl"}`}
+                  dangerouslySetInnerHTML={{ __html: html }}
+                />
+                {promo && <ClosingBanner promo={promo} />}
+              </section>
+            )}
 
-        {tool.faq.length > 0 && (
-          <section className="px-6 md:px-16 lg:px-24 pb-20 max-w-[1400px] mx-auto">
-            <h2 className="font-[family-name:var(--font-fraunces)] text-3xl md:text-5xl text-white font-black tracking-tighter mb-8">
-              Frequently asked{" "}
-              <span className="italic font-[family-name:var(--font-playfair)] text-[#C56E3D]">
-                questions.
-              </span>
-            </h2>
-            <div className="max-w-3xl flex flex-col gap-3">
-              {tool.faq.map((f) => (
-                <details
-                  key={f.q}
-                  className="group rounded-2xl bg-[#0F0F0F] border border-white/5 open:border-[#C56E3D]/30 transition-colors"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-white font-bold [&::-webkit-details-marker]:hidden">
-                    {f.q}
-                    <ChevronDown
-                      size={18}
-                      className="shrink-0 text-[#C56E3D] transition-transform group-open:rotate-180"
-                      aria-hidden
-                    />
-                  </summary>
-                  <p className="px-6 pb-6 text-white/60 leading-relaxed">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </section>
-        )}
+            {tool.faq.length > 0 && (
+              <section id="faq" className={`scroll-mt-32 ${inColumn}`}>
+                <h2 className="font-[family-name:var(--font-fraunces)] text-3xl md:text-5xl text-white font-black tracking-tighter mb-8">
+                  Frequently asked{" "}
+                  <span className="italic font-[family-name:var(--font-playfair)] text-[#C56E3D]">
+                    questions.
+                  </span>
+                </h2>
+                <div className={`flex flex-col gap-3 ${promo ? "" : "max-w-3xl"}`}>
+                  {tool.faq.map((f) => (
+                    <details
+                      key={f.q}
+                      className="group rounded-2xl bg-[#0F0F0F] border border-white/5 open:border-[#C56E3D]/30 transition-colors"
+                    >
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-white font-bold [&::-webkit-details-marker]:hidden">
+                        {f.q}
+                        <ChevronDown
+                          size={18}
+                          className="shrink-0 text-[#C56E3D] transition-transform group-open:rotate-180"
+                          aria-hidden
+                        />
+                      </summary>
+                      <p className="px-6 pb-6 text-white/60 leading-relaxed">{f.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+          {promo && <SideRail promo={promo} links={links} />}
+        </div>
 
         <section className="px-6 md:px-16 lg:px-24 pb-24 max-w-[1400px] mx-auto">
           <div className="rounded-[2.5rem] bg-gradient-to-br from-[#C56E3D]/20 to-[#C56E3D]/5 border border-[#C56E3D]/30 p-8 md:p-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
@@ -190,6 +220,7 @@ export default async function ToolPage({ params }: Props) {
             </ul>
           </section>
         )}
+        {promo && <MobileBar promo={promo} />}
       </main>
     </>
   );
