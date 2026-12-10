@@ -1,5 +1,6 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { after, NextResponse, type NextRequest } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { submitToIndexNow } from "@/lib/indexNow";
 import { WP_CACHE_TAG } from "@/lib/wordpress";
 
 // Called by the "Portfolio Projects" WordPress plugin whenever a post or
@@ -28,5 +29,11 @@ export async function POST(request: NextRequest) {
     if (body.slug) revalidatePath(`/blogs/${body.slug}`);
   }
   revalidatePath("/sitemap.xml");
+
+  const { slug, type } = body;
+  if (slug) {
+    const section = type === "tool" ? "tools" : type === "project" ? "projects" : "blogs";
+    after(() => submitToIndexNow([`/${section}/${slug}`, `/${section}`]));
+  }
   return NextResponse.json({ ok: true });
 }
