@@ -4,9 +4,10 @@ import { getAllPostsForSeo } from "@/lib/blogService";
 import { getProjectSlugsWithCaseStudy } from "@/lib/projectService";
 import { getToolSlugs } from "@/lib/toolService";
 
-// Without this the sitemap stays as it was built, so posts published in
-// WordPress afterwards never appear until the next deployment.
-export const revalidate = 300;
+// Built on each request. Cached as a static file it stayed as it was at
+// deployment (a timed revalidate did not rebuild it), so new WordPress posts
+// were missing. The WordPress requests themselves are still cached.
+export const revalidate = 0;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // lastModified is set only where WordPress gives a real date. Stamping the
