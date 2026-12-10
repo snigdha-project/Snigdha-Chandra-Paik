@@ -33,7 +33,7 @@ export function SideCtaRail({
     >
       <Link
         href="/contact"
-        aria-label={`${label} — start a project with Snigdha`}
+        aria-label={`${label}: start a project with Snigdha`}
         className={`group flex flex-col items-center gap-3.5 py-5 pl-2 pr-2 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.55)] transition-transform duration-300 ${
           isAccent
             ? "bg-[#C56E3D] text-[#141B1A]"
@@ -87,7 +87,7 @@ export function InlineCtaBanner() {
               </span>
             </h3>
             <p className="mt-5 text-sm font-medium tracking-wide text-[#E8E4D9]/60">
-              Book a free 30-minute strategy call. No pitch — just a clear plan
+              Book a free 30-minute strategy call. No pitch, just a clear plan
               for your traffic, design, and conversions.
             </p>
           </div>

@@ -140,7 +140,7 @@ export default function Footer() {
 
         {/* Footer Bottom */}
         <div className="mt-20 pt-8 border-t border-[#F7F3E9]/5 flex justify-center text-[8px] uppercase tracking-[0.5em] text-[#F7F3E9]/20">
-          <p>© 2026 SNIGDHA CHANDRA PAIK — CURATED EXPERIENCE</p>
+          <p>© 2026 SNIGDHA CHANDRA PAIK · CURATED EXPERIENCE</p>
         </div>
       </div>
     </footer>

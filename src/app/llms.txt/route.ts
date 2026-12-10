@@ -5,9 +5,10 @@ import { getTools } from "@/lib/toolService";
 
 // GEO (Generative Engine Optimization): an llms.txt is a curated, plain-markdown
 // map of the site for AI engines (ChatGPT, Perplexity, Claude, Gemini, etc.) so
-// they can understand and cite it accurately. Regenerated hourly so new posts
-// and projects appear without a redeploy. Spec: https://llmstxt.org
-export const revalidate = 3600;
+// they can understand and cite it accurately. Built on request (and cached by
+// the CDN for 5 minutes, see Cache-Control below) so new posts and projects
+// appear without a redeploy. Spec: https://llmstxt.org
+export const revalidate = 0;
 
 // Collapse whitespace and strip any stray HTML so each entry is one clean line.
 function clean(text: string): string {
@@ -18,7 +19,7 @@ function clean(text: string): string {
 }
 
 function techSuffix(tech: string[]): string {
-  return tech.length ? ` — Built with ${tech.slice(0, 6).join(", ")}.` : "";
+  return tech.length ? ` (Built with ${tech.slice(0, 6).join(", ")}.)` : "";
 }
 
 export async function GET() {
@@ -33,7 +34,7 @@ export async function GET() {
 
   const lines: string[] = [];
 
-  lines.push(`# ${SITE_NAME} — Frontend Developer & SEO Specialist`);
+  lines.push(`# ${SITE_NAME}: Frontend Developer & SEO Specialist`);
   lines.push("");
   lines.push(
     "> Snigdha Chandra Paik is a frontend developer and SEO specialist based in " +
@@ -55,9 +56,9 @@ export async function GET() {
   lines.push("## Services");
   lines.push("");
   [
-    "Frontend development — Next.js, React, TypeScript",
-    "Animated websites — Framer Motion, GSAP, Lenis smooth scroll",
-    "3D web experiences — Three.js, React Three Fiber, Spline",
+    "Frontend development: Next.js, React, TypeScript",
+    "Animated websites: Framer Motion, GSAP, Lenis smooth scroll",
+    "3D web experiences: Three.js, React Three Fiber, Spline",
     "React Native mobile app development",
     "Technical SEO, schema markup & Core Web Vitals optimisation",
     "Python & N8N workflow automation",
@@ -140,7 +141,7 @@ export async function GET() {
   return new Response(lines.join("\n"), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+      "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600",
     },
   });
 }
